@@ -4,8 +4,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>일정관리</title>
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#F8F4EC">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="theme-color" content="#23506B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인생관리시스템">
@@ -9506,7 +9508,7 @@ if (document.readyState === 'loading') {
   // Service Worker 등록 (PWA 오프라인 지원)
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js').catch((err) => {
+      navigator.serviceWorker.register('./sw.js').catch((err) => {
         console.warn('Service Worker 등록 실패:', err);
       });
     });

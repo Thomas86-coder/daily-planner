@@ -1,8 +1,8 @@
-const CACHE_NAME = 'life-management-v1';
+const CACHE_NAME = 'life-management-v2';
 const CACHED_URLS = [
-  '/',
-  '/index.html',
-  '/manifest.json'
+  './',
+  './index.html',
+  './manifest.json'
 ];
 
 // 설치: 핵심 파일 캐싱
@@ -27,6 +27,9 @@ self.addEventListener('activate', (event) => {
 
 // 요청 처리: 네트워크 우선, 실패 시 캐시 제공
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) {
+    return;
+  }
   event.respondWith(
     fetch(event.request)
       .then((response) => {
