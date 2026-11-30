@@ -2156,6 +2156,63 @@ body {
         </a>
       </div>
 
+      <!-- 작업 3: 아침에 어제 마무리하기 카드 -->
+      <div id="yesterday-reflection-card" style="display:none; background:#FFFDF9; border:1px solid #E4D3A8; border-left:4px solid #C89B3C; border-radius:12px; padding:10px 14px; margin-bottom:14px; box-sizing:border-box; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+        <div onclick="toggleYesterdayReflectionForm()" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; min-height:44px; cursor:pointer; user-select:none;">
+          <div style="display:flex; align-items:center; gap:6px; font-size:14px; font-weight:700; color:#2A2622;">
+            <span>🌅 어제 마무리하기 (1분)</span>
+            <span id="yref-chevron" style="font-size:12px; color:#8A6A1F;">▾</span>
+          </div>
+          <a href="#" onclick="event.preventDefault(); event.stopPropagation(); dismissYesterdayReflection();" style="font-size:12px; color:#8B8074; text-decoration:underline; padding:6px 4px; white-space:nowrap;">오늘은 건너뛰기</a>
+        </div>
+        <div id="yesterday-reflection-body" style="display:none; margin-top:10px; padding-top:10px; border-top:1px solid #EFE6D5;">
+          <div id="yref-voice-fallback" style="display:none; font-size:12px; color:#8A6A1F; background:#FBF5E6; padding:6px 10px; border-radius:8px; margin-bottom:10px;">키보드 마이크를 사용하세요</div>
+
+          <!-- 작업 D: AI로 4칸 정리 (스위치 OFF 기본 숨김) -->
+          <div id="yref-ai-box" style="display:none; margin-bottom:14px; padding-bottom:12px; border-bottom:1px dashed #E4D3A8;">
+            <div style="display:flex; align-items:flex-start; gap:8px; margin-bottom:8px;">
+              <textarea id="yref-free-input" rows="3" placeholder="그냥 생각나는 대로 말하거나 써 주세요" style="flex:1; min-width:0; width:100%; box-sizing:border-box; padding:10px; border:1px solid #D8C7A4; border-radius:8px; font-size:14px; font-family:inherit; color:#2A2622; resize:vertical; background:#FFFFFF;"></textarea>
+              <button type="button" class="yref-mic-btn" onclick="startYesterdayVoice('yref-free-input', this)" aria-label="자유 입력 음성 인식" style="flex-shrink:0; width:44px; min-height:44px; border:1px solid #D8C7A4; border-radius:8px; background:#FFFFFF; font-size:18px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;">🎤</button>
+            </div>
+            <button id="yref-ai-btn" type="button" onclick="organizeYesterdayReflectionAI()" style="width:100%; min-height:44px; border:1px solid #23506B; border-radius:10px; background:#EEF4F7; color:#23506B; font-size:13.5px; font-weight:700; cursor:pointer; padding:10px 14px;">✨ AI로 4칸 정리</button>
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <div style="font-size:13px; font-weight:600; color:#2A2622; margin-bottom:4px;">🙏 감사했던 일</div>
+            <div style="display:flex; align-items:flex-start; gap:8px;">
+              <textarea id="yref1" rows="2" placeholder="어제 감사했던 일을 적어보세요" style="flex:1; min-width:0; width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid #E4DCCF; border-radius:8px; font-size:14px; font-family:inherit; color:#2A2622; resize:vertical; background:#FFFFFF;"></textarea>
+              <button type="button" class="yref-mic-btn" onclick="startYesterdayVoice('yref1', this)" aria-label="음성 입력" style="flex-shrink:0; width:44px; min-height:44px; border:1px solid #E4DCCF; border-radius:8px; background:#FFFFFF; font-size:18px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;">🎤</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <div style="font-size:13px; font-weight:600; color:#2A2622; margin-bottom:4px;">⭐ 잘한 일</div>
+            <div style="display:flex; align-items:flex-start; gap:8px;">
+              <textarea id="yref2" rows="2" placeholder="어제 잘한 일을 적어보세요" style="flex:1; min-width:0; width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid #E4DCCF; border-radius:8px; font-size:14px; font-family:inherit; color:#2A2622; resize:vertical; background:#FFFFFF;"></textarea>
+              <button type="button" class="yref-mic-btn" onclick="startYesterdayVoice('yref2', this)" aria-label="음성 입력" style="flex-shrink:0; width:44px; min-height:44px; border:1px solid #E4DCCF; border-radius:8px; background:#FFFFFF; font-size:18px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;">🎤</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <div style="font-size:13px; font-weight:600; color:#2A2622; margin-bottom:4px;">💡 아쉬웠던 점</div>
+            <div style="display:flex; align-items:flex-start; gap:8px;">
+              <textarea id="yref3" rows="2" placeholder="어제 아쉬웠던 점을 적어보세요" style="flex:1; min-width:0; width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid #E4DCCF; border-radius:8px; font-size:14px; font-family:inherit; color:#2A2622; resize:vertical; background:#FFFFFF;"></textarea>
+              <button type="button" class="yref-mic-btn" onclick="startYesterdayVoice('yref3', this)" aria-label="음성 입력" style="flex-shrink:0; width:44px; min-height:44px; border:1px solid #E4DCCF; border-radius:8px; background:#FFFFFF; font-size:18px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;">🎤</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <div style="font-size:13px; font-weight:600; color:#2A2622; margin-bottom:4px;">🎯 오늘을 위한 다짐</div>
+            <div style="display:flex; align-items:flex-start; gap:8px;">
+              <textarea id="yref4" rows="2" placeholder="오늘을 위한 다짐을 적어보세요" style="flex:1; min-width:0; width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid #E4DCCF; border-radius:8px; font-size:14px; font-family:inherit; color:#2A2622; resize:vertical; background:#FFFFFF;"></textarea>
+              <button type="button" class="yref-mic-btn" onclick="startYesterdayVoice('yref4', this)" aria-label="음성 입력" style="flex-shrink:0; width:44px; min-height:44px; border:1px solid #E4DCCF; border-radius:8px; background:#FFFFFF; font-size:18px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;">🎤</button>
+            </div>
+          </div>
+
+          <button id="yref-save-btn" type="button" onclick="saveYesterdayReflection()" style="width:100%; min-height:44px; border:none; border-radius:10px; background:#23506B; color:#FFFFFF; font-size:14px; font-weight:700; cursor:pointer; padding:10px 16px;">어제 성찰 저장</button>
+        </div>
+      </div>
+
       <div class="content-grid">
 
       <!-- ROUTINE CARD -->
@@ -2233,9 +2290,12 @@ body {
           
           <!-- 신규: 진짜 하루 1개 오늘의 원씽 -->
           <div id="daily-onething-section" style="margin-bottom: 24px;">
-            <div style="font-weight: 700; margin-bottom: 12px; font-size: 15px; display: flex; align-items: center; gap: 6px;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" style="color: #8A6A1F;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              ⭐ 오늘의 원씽
+            <div style="font-weight: 700; margin-bottom: 12px; font-size: 15px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+              <span style="display: inline-flex; align-items: center; gap: 6px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" style="color: #8A6A1F;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                ⭐ 오늘의 원씽
+              </span>
+              <button id="focus5m-start-btn" type="button" onclick="openFocus5mModal()" style="display: none; align-items: center; gap: 4px; background: #23506B; color: #FFFFFF; border: none; border-radius: 9999px; padding: 6px 14px; min-height: 36px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;">▶ 5분만 시작</button>
             </div>
             <div style="display: flex; align-items: center; gap: 8px; background: white; padding: 12px 16px; border-radius: 12px; border: 1px solid #E4DCCF; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
               <input type="checkbox" id="daily-onething-check" style="width: 20px; height: 20px; cursor: pointer; accent-color: #23506B;" onchange="saveDailyOneThing()">
@@ -2255,6 +2315,10 @@ body {
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
               <span>추가</span>
             </button>
+          </div>
+
+          <div id="move-tomorrow-bar" style="display:none; justify-content:flex-end; margin-top:10px;">
+            <button id="move-tomorrow-btn" type="button" onclick="moveRemainingTodosToTomorrow()" style="background:#FAF5EB; border:1px solid #E4D3A8; color:#7A5A12; border-radius:9999px; font-size:12.5px; font-weight:600; padding:6px 12px; min-height:36px; cursor:pointer; white-space:nowrap;">↪ 남은 일 0개 내일로</button>
           </div>
 
           <div class="todo-groups-container" id="todoList" style="margin-top:16px; display:flex; flex-direction:column; gap:16px;">
@@ -2398,6 +2462,23 @@ body {
 
     <!-- WEEKLY PAGE -->
     <div id="page-weekly" style="display:none;padding:20px;">
+      <!-- 작업 B: 지난 7일 돌아보기 카드 (기본 접힘) -->
+      <div id="last7-card" style="background:#FFFFFF; border:1px solid #E4DCCF; border-left:4px solid #23506B; border-radius:12px; padding:10px 14px; margin-bottom:16px; box-sizing:border-box; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+        <div onclick="toggleLast7Card()" style="display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px; cursor:pointer; user-select:none;">
+          <span style="font-size:15px; font-weight:700; color:#2A2622;">📖 지난 7일 돌아보기</span>
+          <span id="last7-chevron" style="font-size:13px; color:#23506B;">▾</span>
+        </div>
+        <div id="last7-body" style="display:none; margin-top:10px; padding-top:10px; border-top:1px solid #EFEAE0;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+            <button type="button" onclick="moveLast7Days(-1)" aria-label="이전 7일" style="min-width:44px; min-height:44px; border:1px solid #E4DCCF; border-radius:8px; background:#FAF7F2; color:#2A2622; font-size:15px; cursor:pointer;">◀</button>
+            <span id="last7-range-label" style="font-size:13px; font-weight:600; color:#574E45; text-align:center;">-</span>
+            <button id="last7-next-btn" type="button" onclick="moveLast7Days(1)" aria-label="다음 7일" style="min-width:44px; min-height:44px; border:1px solid #E4DCCF; border-radius:8px; background:#FAF7F2; color:#2A2622; font-size:15px; cursor:pointer;">▶</button>
+          </div>
+          <div id="last7-summary" style="font-size:13px; font-weight:600; color:#23506B; background:#EEF4F7; border-radius:8px; padding:8px 12px; margin-bottom:12px; line-height:1.5; word-break:keep-all;"></div>
+          <div id="last7-list"></div>
+        </div>
+      </div>
+
       <div class="review-header">
         <button class="review-nav-btn" onclick="weeklyOffset--; loadWeeklyPage()">&#8249;</button>
         <div style="flex:1;text-align:center">
@@ -3013,6 +3094,21 @@ body {
   </div>
 </div>
 
+<!-- 5분만 시작 집중 화면 -->
+<div id="focus5m-overlay" style="display:none; position:fixed; inset:0; z-index:9999; background:#1B2B36; color:#FFFFFF; flex-direction:column; align-items:center; justify-content:center; padding:24px; box-sizing:border-box; text-align:center;">
+  <div style="font-size:13px; letter-spacing:0.06em; color:#A8C5D6; margin-bottom:16px; font-weight:600;">⭐ 오늘의 원씽 · 5분 집중</div>
+  <div id="focus5m-text" style="font-size:clamp(22px, 6vw, 34px); font-weight:700; line-height:1.45; max-width:560px; width:100%; word-break:keep-all; overflow-wrap:break-word; margin-bottom:32px;"></div>
+  <div id="focus5m-timer" style="font-size:clamp(52px, 16vw, 84px); font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:0.04em; margin-bottom:28px;">5:00</div>
+  <div id="focus5m-done-msg" style="display:none; font-size:20px; font-weight:700; color:#F5D78E; margin-bottom:24px;">잘했어요! 계속할까요?</div>
+  <div id="focus5m-running-actions" style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+    <button type="button" onclick="closeFocus5mModal()" style="min-height:44px; padding:12px 28px; border-radius:12px; border:1px solid rgba(255,255,255,0.35); background:rgba(255,255,255,0.1); color:#FFFFFF; font-size:15px; font-weight:600; cursor:pointer;">그만하기</button>
+  </div>
+  <div id="focus5m-done-actions" style="display:none; gap:12px; flex-wrap:wrap; justify-content:center;">
+    <button type="button" onclick="restartFocus5m()" style="min-height:44px; padding:12px 28px; border-radius:12px; border:none; background:#E4B85C; color:#1B2B36; font-size:15px; font-weight:700; cursor:pointer;">5분 더</button>
+    <button type="button" onclick="closeFocus5mModal()" style="min-height:44px; padding:12px 28px; border-radius:12px; border:1px solid rgba(255,255,255,0.35); background:rgba(255,255,255,0.1); color:#FFFFFF; font-size:15px; font-weight:600; cursor:pointer;">여기까지</button>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div class="toast" id="toast">
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle" aria-hidden="true" class="lucide lucide-check-circle"><path d="M21.801 10A10 10 0 1 1 17 3.335"></path><path d="m9 11 3 3L22 4"></path></svg>
@@ -3149,6 +3245,8 @@ let currentDate = new Date();
 let currentCat = 'work';
 let routines = { morning: [], daytime: [], night: [] };
 let todos = { work: [], job: [], growth: [], personal: [] };
+const doneFoldOpen = {};
+const ENABLE_AI_REFLECTION_ORGANIZE = false;
 let carryoverItems = [];
 
 // ── 날짜 유틸 ──
@@ -3990,26 +4088,7 @@ function renderTodos() {
   let totalDone = 0;
   let totalAll = 0;
 
-  categories.forEach(cat => {
-    const list = todos[cat.key] || [];
-    if (list.length === 0) return;
-
-    totalAll += list.length;
-    totalDone += list.filter(t => t.done).length;
-
-    html += `
-      <div id="group-${cat.key}" style="
-        background:#ffffff;
-        border:1px solid #E4DCCF;
-        border-top:3px solid ${cat.border};
-        border-radius:12px;
-        padding:14px 16px;
-        margin-bottom:12px;
-      ">
-        <div style="margin-bottom:10px;">
-          <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:${cat.tagBg};color:${cat.tagColor};">${cat.icon} ${cat.label}</span>
-        </div>
-        ${list.map(t => `
+  const renderItem = (t, cat) => `
           <div style="
             display:flex; align-items:center; gap:8px;
             padding:8px 10px;
@@ -4041,7 +4120,39 @@ function renderTodos() {
               <span onclick="deleteTodo('${t.id}')" style="cursor:pointer; color:#8C3B32; padding:2px; font-size:14px;">🗑️</span>
             </div>
           </div>
-        `).join('')}
+        `;
+
+  categories.forEach(cat => {
+    const list = todos[cat.key] || [];
+    if (list.length === 0) return;
+
+    const undoneList = list.filter(t => !t.done);
+    const doneList = list.filter(t => t.done);
+
+    totalAll += list.length;
+    totalDone += doneList.length;
+
+    html += `
+      <div id="group-${cat.key}" style="
+        background:#ffffff;
+        border:1px solid #E4DCCF;
+        border-top:3px solid ${cat.border};
+        border-radius:12px;
+        padding:14px 16px;
+        margin-bottom:12px;
+      ">
+        <div style="margin-bottom:10px;">
+          <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:${cat.tagBg};color:${cat.tagColor};">${cat.icon} ${cat.label}</span>
+        </div>
+        ${undoneList.map(t => renderItem(t, cat)).join('')}
+        ${doneList.length > 0 ? `
+        <details ${doneFoldOpen[cat.key] ? 'open' : ''} ontoggle="doneFoldOpen['${cat.key}'] = this.open" style="margin-top:8px;">
+          <summary style="min-height:44px; line-height:44px; cursor:pointer; font-size:13px; font-weight:600; color:#7A7065; padding:0 4px; user-select:none;">✓ 완료 ${doneList.length}개</summary>
+          <div style="margin-top:4px;">
+            ${doneList.map(t => renderItem(t, cat)).join('')}
+          </div>
+        </details>
+        ` : ''}
       </div>
     `;
   });
@@ -4133,6 +4244,7 @@ async function toggleTodo(id) {
 
 // ── 할일 삭제 ──
 async function deleteTodo(id) {
+  if (!confirm('삭제하면 완료 기록과 통계에서도 사라져요. 정말 삭제할까요?')) return;
   for (const cat of Object.keys(todos)) {
     todos[cat] = todos[cat].filter(x => x.id !== id);
   }
@@ -8616,6 +8728,778 @@ async function ch_loadOneThingHistory() {
     console.error('오늘의 원씽 기록 로드 실패', err);
     container.innerHTML = '<div style="text-align:center;padding:40px;color:#9C9184;">기록을 불러오지 못했습니다</div>';
   }
+}
+
+// ── 작업 2: 오늘의 원씽 5분만 시작 ──
+const FOCUS_5M_DURATION_MS = 5 * 60 * 1000;
+let focus5mStartAt = 0;
+let focus5mTimerId = null;
+
+function updateFocus5mBtn() {
+  const btn = document.getElementById('focus5m-start-btn');
+  const inputEl = document.getElementById('daily-onething-input');
+  const checkEl = document.getElementById('daily-onething-check');
+  if (!btn || !inputEl || !checkEl) return;
+  const shouldShow = inputEl.value.trim().length > 0 && !checkEl.checked;
+  btn.style.display = shouldShow ? 'inline-flex' : 'none';
+}
+
+function renderFocus5mTimer() {
+  const timerEl = document.getElementById('focus5m-timer');
+  const doneMsgEl = document.getElementById('focus5m-done-msg');
+  const runningActionsEl = document.getElementById('focus5m-running-actions');
+  const doneActionsEl = document.getElementById('focus5m-done-actions');
+  if (!timerEl) return;
+
+  const remainingMs = Math.max(0, FOCUS_5M_DURATION_MS - (Date.now() - focus5mStartAt));
+  const remainSec = Math.ceil(remainingMs / 1000);
+  const mins = Math.floor(remainSec / 60);
+  const secs = remainSec % 60;
+  timerEl.textContent = mins + ':' + String(secs).padStart(2, '0');
+
+  if (remainingMs <= 0) {
+    if (focus5mTimerId) {
+      clearInterval(focus5mTimerId);
+      focus5mTimerId = null;
+    }
+    if (doneMsgEl) doneMsgEl.style.display = 'block';
+    if (runningActionsEl) runningActionsEl.style.display = 'none';
+    if (doneActionsEl) doneActionsEl.style.display = 'flex';
+  }
+}
+
+function startFocus5mCountdown() {
+  if (focus5mTimerId) {
+    clearInterval(focus5mTimerId);
+    focus5mTimerId = null;
+  }
+  const doneMsgEl = document.getElementById('focus5m-done-msg');
+  const runningActionsEl = document.getElementById('focus5m-running-actions');
+  const doneActionsEl = document.getElementById('focus5m-done-actions');
+  if (doneMsgEl) doneMsgEl.style.display = 'none';
+  if (runningActionsEl) runningActionsEl.style.display = 'flex';
+  if (doneActionsEl) doneActionsEl.style.display = 'none';
+
+  focus5mStartAt = Date.now();
+  renderFocus5mTimer();
+  focus5mTimerId = setInterval(renderFocus5mTimer, 250);
+}
+
+function openFocus5mModal() {
+  const inputEl = document.getElementById('daily-onething-input');
+  const overlay = document.getElementById('focus5m-overlay');
+  const textEl = document.getElementById('focus5m-text');
+  if (!inputEl || !overlay || !textEl) return;
+
+  const text = inputEl.value.trim();
+  if (!text) return;
+
+  textEl.textContent = text;
+  overlay.style.display = 'flex';
+  startFocus5mCountdown();
+}
+
+function restartFocus5m() {
+  startFocus5mCountdown();
+}
+
+function closeFocus5mModal() {
+  if (focus5mTimerId) {
+    clearInterval(focus5mTimerId);
+    focus5mTimerId = null;
+  }
+  const overlay = document.getElementById('focus5m-overlay');
+  if (overlay) overlay.style.display = 'none';
+}
+
+function initFocus5mWatcher() {
+  const inputEl = document.getElementById('daily-onething-input');
+  const checkEl = document.getElementById('daily-onething-check');
+  if (inputEl) {
+    inputEl.addEventListener('input', updateFocus5mBtn);
+    inputEl.addEventListener('change', updateFocus5mBtn);
+    inputEl.addEventListener('blur', updateFocus5mBtn);
+  }
+  if (checkEl) {
+    checkEl.addEventListener('change', updateFocus5mBtn);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && focus5mTimerId) {
+      renderFocus5mTimer();
+    }
+  });
+  updateFocus5mBtn();
+  setInterval(updateFocus5mBtn, 500);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initFocus5mWatcher);
+} else {
+  initFocus5mWatcher();
+}
+
+// ── 작업 3: 아침에 어제 마무리하기 ──
+let yRefLastCheckKey = '';
+let yRefLastFetchAt = 0;
+let yRefChecking = false;
+let yRefSpeechRec = null;
+let yRefActiveMicBtn = null;
+const YREF_VISIBILITY_COOLDOWN_MS = 5 * 60 * 1000;
+
+function getYesterdayDateStr() {
+  const y = new Date();
+  y.setDate(y.getDate() - 1);
+  return todayStr(y);
+}
+
+function getYesterdayDismissKey() {
+  return 'yesterday_ref_dismissed_' + todayStr(new Date());
+}
+
+function updateYesterdayVoiceSupport() {
+  const supported = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  const micBtns = document.querySelectorAll('#yesterday-reflection-card .yref-mic-btn');
+  const fallbackEl = document.getElementById('yref-voice-fallback');
+  micBtns.forEach(btn => {
+    btn.style.display = supported ? 'inline-flex' : 'none';
+  });
+  if (fallbackEl) {
+    fallbackEl.style.display = supported ? 'none' : 'block';
+  }
+}
+
+function stopYesterdayVoice() {
+  if (yRefSpeechRec) {
+    try { yRefSpeechRec.stop(); } catch (e) {}
+    yRefSpeechRec = null;
+  }
+  if (yRefActiveMicBtn) {
+    yRefActiveMicBtn.textContent = '🎤';
+    yRefActiveMicBtn.style.borderColor = '#E4DCCF';
+    yRefActiveMicBtn.style.background = '#FFFFFF';
+    yRefActiveMicBtn = null;
+  }
+}
+
+function startYesterdayVoice(targetId, btnEl) {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    updateYesterdayVoiceSupport();
+    return;
+  }
+  const isSameBtn = yRefActiveMicBtn === btnEl;
+  stopYesterdayVoice();
+  if (isSameBtn) return;
+
+  const targetEl = document.getElementById(targetId);
+  if (!targetEl) return;
+
+  try {
+    const rec = new SpeechRec();
+    rec.lang = 'ko-KR';
+    rec.interimResults = false;
+    rec.continuous = false;
+
+    yRefSpeechRec = rec;
+    yRefActiveMicBtn = btnEl;
+    btnEl.textContent = '🔴';
+    btnEl.style.borderColor = '#C84B31';
+    btnEl.style.background = '#FFF1EE';
+
+    rec.onresult = (event) => {
+      const transcript = (event.results && event.results[0] && event.results[0][0])
+        ? event.results[0][0].transcript.trim()
+        : '';
+      if (transcript) {
+        const cur = targetEl.value.trim();
+        targetEl.value = cur ? (cur + ' ' + transcript) : transcript;
+      }
+    };
+
+    rec.onerror = (event) => {
+      console.warn('[어제 성찰 음성인식 오류]', event && event.error);
+      stopYesterdayVoice();
+    };
+
+    rec.onend = () => {
+      stopYesterdayVoice();
+    };
+
+    rec.start();
+  } catch (e) {
+    console.error('[어제 성찰 음성인식 시작 실패]', e);
+    stopYesterdayVoice();
+  }
+}
+
+function toggleYesterdayReflectionForm() {
+  const bodyEl = document.getElementById('yesterday-reflection-body');
+  const chevronEl = document.getElementById('yref-chevron');
+  if (!bodyEl) return;
+  const isOpen = bodyEl.style.display === 'block';
+  bodyEl.style.display = isOpen ? 'none' : 'block';
+  if (chevronEl) chevronEl.textContent = isOpen ? '▾' : '▴';
+  if (!isOpen) {
+    updateYesterdayVoiceSupport();
+  } else {
+    stopYesterdayVoice();
+  }
+}
+
+function dismissYesterdayReflection() {
+  stopYesterdayVoice();
+  localStorage.setItem(getYesterdayDismissKey(), '1');
+  const cardEl = document.getElementById('yesterday-reflection-card');
+  const bodyEl = document.getElementById('yesterday-reflection-body');
+  if (bodyEl) bodyEl.style.display = 'none';
+  if (cardEl) cardEl.style.display = 'none';
+}
+
+async function saveYesterdayReflection() {
+  if (!window.currentUserId || typeof sb === 'undefined') return;
+  const v1 = (document.getElementById('yref1')?.value || '');
+  const v2 = (document.getElementById('yref2')?.value || '');
+  const v3 = (document.getElementById('yref3')?.value || '');
+  const v4 = (document.getElementById('yref4')?.value || '');
+
+  if (!v1.trim() && !v2.trim() && !v3.trim() && !v4.trim()) {
+    showToast('한 칸 이상 입력해 주세요');
+    return;
+  }
+
+  const btn = document.getElementById('yref-save-btn');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '저장 중...';
+  }
+
+  stopYesterdayVoice();
+
+  try {
+    const { error } = await sb.from('reflections').upsert({
+      log_date: getYesterdayDateStr(),
+      mood: v1,
+      good_things: v2,
+      regrets: v3,
+      tomorrow_goal: v4,
+      updated_at: new Date().toISOString(),
+      user_id: currentUserId
+    }, { onConflict: 'log_date,user_id' });
+
+    if (error) {
+      console.error('[saveYesterdayReflection 오류]', error);
+      showToast('저장 중 오류가 발생했어요 😢');
+    } else {
+      localStorage.setItem(getYesterdayDismissKey(), '1');
+      const cardEl = document.getElementById('yesterday-reflection-card');
+      const bodyEl = document.getElementById('yesterday-reflection-body');
+      const chevronEl = document.getElementById('yref-chevron');
+      if (bodyEl) bodyEl.style.display = 'none';
+      if (chevronEl) chevronEl.textContent = '▾';
+      if (cardEl) cardEl.style.display = 'none';
+      showToast('어제 성찰이 저장되었어요');
+    }
+  } catch (e) {
+    console.error('[saveYesterdayReflection 예외]', e);
+    showToast('저장 중 오류가 발생했어요 😢');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '어제 성찰 저장';
+    }
+  }
+}
+
+async function checkYesterdayReflectionCard() {
+  const cardEl = document.getElementById('yesterday-reflection-card');
+  if (!cardEl) return;
+  if (!window.currentUserId || typeof sb === 'undefined') {
+    cardEl.style.display = 'none';
+    return;
+  }
+
+  const realTodayStr = todayStr(new Date());
+  const viewingDateStr = todayStr(currentDate);
+  if (viewingDateStr !== realTodayStr) {
+    cardEl.style.display = 'none';
+    return;
+  }
+  if (localStorage.getItem(getYesterdayDismissKey()) === '1') {
+    cardEl.style.display = 'none';
+    return;
+  }
+
+  if (yRefChecking) return;
+  yRefChecking = true;
+  yRefLastFetchAt = Date.now();
+  try {
+    const yStr = getYesterdayDateStr();
+    const { data, error } = await sb
+      .from('reflections')
+      .select('mood, good_things, regrets, tomorrow_goal')
+      .eq('user_id', currentUserId)
+      .eq('log_date', yStr)
+      .maybeSingle();
+
+    if (error) {
+      console.error('[어제 성찰 확인 오류]', error);
+      cardEl.style.display = 'none';
+      return;
+    }
+
+    const isEmpty = !data || (
+      !(data.mood || '').trim() &&
+      !(data.good_things || '').trim() &&
+      !(data.regrets || '').trim() &&
+      !(data.tomorrow_goal || '').trim()
+    );
+
+    if (isEmpty && todayStr(currentDate) === todayStr(new Date()) && localStorage.getItem(getYesterdayDismissKey()) !== '1') {
+      updateYesterdayVoiceSupport();
+      cardEl.style.display = 'block';
+    } else {
+      cardEl.style.display = 'none';
+    }
+  } catch (e) {
+    console.error('[어제 성찰 확인 예외]', e);
+    cardEl.style.display = 'none';
+  } finally {
+    yRefChecking = false;
+  }
+}
+
+function initYesterdayReflectionWatcher() {
+  const evaluate = (forceFetch) => {
+    const cardEl = document.getElementById('yesterday-reflection-card');
+    if (!cardEl) return false;
+    if (!window.currentUserId || typeof sb === 'undefined') {
+      cardEl.style.display = 'none';
+      yRefLastCheckKey = '';
+      return false;
+    }
+    const realTodayStr = todayStr(new Date());
+    const viewingDateStr = todayStr(currentDate);
+    if (viewingDateStr !== realTodayStr || localStorage.getItem(getYesterdayDismissKey()) === '1') {
+      cardEl.style.display = 'none';
+      yRefLastCheckKey = window.currentUserId + '|' + viewingDateStr + '|hidden';
+      return true;
+    }
+    const checkKey = window.currentUserId + '|' + viewingDateStr;
+    if (forceFetch || yRefLastCheckKey !== checkKey) {
+      yRefLastCheckKey = checkKey;
+      checkYesterdayReflectionCard();
+    }
+    return true;
+  };
+
+  // 1) 앱 처음 로딩: currentUserId가 준비되면 1회만 조회 후 대기 타이머 종료
+  if (!evaluate(false)) {
+    let bootAttempts = 0;
+    const bootTimer = setInterval(() => {
+      bootAttempts++;
+      if (evaluate(false) || bootAttempts >= 40) {
+        clearInterval(bootTimer);
+      }
+    }, 300);
+  }
+
+  // 2) 날짜 이동: #dateDisplay 변경 감지 시 평가
+  const dateDisplayEl = document.getElementById('dateDisplay');
+  if (dateDisplayEl && typeof MutationObserver !== 'undefined') {
+    const obs = new MutationObserver(() => {
+      evaluate(false);
+    });
+    obs.observe(dateDisplayEl, { childList: true, characterData: true, subtree: true });
+  }
+
+  // 3) 화면이 다시 보일 때: 마지막 조회 후 5분 이상 경과 시에만 재조회
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && (Date.now() - yRefLastFetchAt >= YREF_VISIBILITY_COOLDOWN_MS)) {
+      evaluate(true);
+    }
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initYesterdayReflectionWatcher);
+} else {
+  initYesterdayReflectionWatcher();
+}
+
+// ── 작업 B: 지난 7일 돌아보기 ──
+let last7Offset = 0; // 0 = 어제~7일 전, -1 = 8일 전~14일 전 ...
+
+function escapeLast7Html(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function getLast7DateRange(offset) {
+  const endDate = new Date();
+  endDate.setHours(0, 0, 0, 0);
+  endDate.setDate(endDate.getDate() - 1 + (offset * 7));
+
+  const dates = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(endDate);
+    d.setDate(endDate.getDate() - i);
+    dates.push({
+      dateObj: d,
+      str: todayStr(d),
+      label: `${d.getMonth() + 1}/${d.getDate()} (${DAYS[d.getDay()]})`
+    });
+  }
+  return {
+    dates, // 최신 날짜가 인덱스 0
+    startStr: dates[dates.length - 1].str,
+    endStr: dates[0].str
+  };
+}
+
+function toggleLast7Card() {
+  const bodyEl = document.getElementById('last7-body');
+  const chevronEl = document.getElementById('last7-chevron');
+  if (!bodyEl) return;
+  const isOpen = bodyEl.style.display === 'block';
+  bodyEl.style.display = isOpen ? 'none' : 'block';
+  if (chevronEl) chevronEl.textContent = isOpen ? '▾' : '▴';
+  if (!isOpen) {
+    loadLast7DaysReview();
+  }
+}
+
+function moveLast7Days(delta) {
+  const nextOffset = last7Offset + delta;
+  if (nextOffset > 0) return;
+  last7Offset = nextOffset;
+  loadLast7DaysReview();
+}
+
+async function loadLast7DaysReview() {
+  const listEl = document.getElementById('last7-list');
+  const summaryEl = document.getElementById('last7-summary');
+  const rangeEl = document.getElementById('last7-range-label');
+  const nextBtn = document.getElementById('last7-next-btn');
+  if (!listEl || !summaryEl) return;
+
+  const { dates, startStr, endStr } = getLast7DateRange(last7Offset);
+  if (rangeEl) rangeEl.textContent = `${dates[dates.length - 1].label} ~ ${dates[0].label}`;
+  if (nextBtn) {
+    nextBtn.disabled = last7Offset >= 0;
+    nextBtn.style.opacity = last7Offset >= 0 ? '0.4' : '1';
+  }
+
+  if (!window.currentUserId || typeof sb === 'undefined') {
+    summaryEl.textContent = '';
+    listEl.innerHTML = '<div style="text-align:center; padding:16px; color:#9C9184; font-size:13px;">로그인이 필요해요</div>';
+    return;
+  }
+
+  listEl.innerHTML = '<div style="text-align:center; padding:16px; color:#9C9184; font-size:13px;">불러오는 중...</div>';
+
+  try {
+    const [otRes, todoRes, refRes] = await Promise.all([
+      sb.from('daily_one_things')
+        .select('log_date, text, done')
+        .eq('user_id', currentUserId)
+        .gte('log_date', startStr)
+        .lte('log_date', endStr),
+      sb.from('todos')
+        .select('log_date, category, text, done')
+        .eq('user_id', currentUserId)
+        .gte('log_date', startStr)
+        .lte('log_date', endStr),
+      sb.from('reflections')
+        .select('log_date, mood, good_things, regrets, tomorrow_goal')
+        .eq('user_id', currentUserId)
+        .gte('log_date', startStr)
+        .lte('log_date', endStr)
+    ]);
+
+    if (otRes.error || todoRes.error || refRes.error) {
+      throw otRes.error || todoRes.error || refRes.error;
+    }
+
+    const otMap = {};
+    (otRes.data || []).forEach(r => { otMap[r.log_date] = r; });
+
+    const todoMap = {};
+    (todoRes.data || []).forEach(t => {
+      if (!todoMap[t.log_date]) todoMap[t.log_date] = [];
+      todoMap[t.log_date].push(t);
+    });
+
+    const refMap = {};
+    (refRes.data || []).forEach(r => { refMap[r.log_date] = r; });
+
+    const catIcons = { work: '💼', job: '📋', growth: '🌱', personal: '💜' };
+
+    let oneThingDoneDays = 0;
+    let totalTodosDone = 0;
+    let reflectionDays = 0;
+
+    let html = '';
+    dates.forEach(d => {
+      const ot = otMap[d.str];
+      const dayTodos = todoMap[d.str] || [];
+      const doneTodos = dayTodos.filter(t => t.done);
+      const undoneCount = dayTodos.length - doneTodos.length;
+      const ref = refMap[d.str];
+
+      const hasOneThing = !!(ot && (ot.text || '').trim());
+      if (ot && ot.done) oneThingDoneDays++;
+      totalTodosDone += doneTodos.length;
+
+      const refFields = [
+        { label: '🙏 감사', val: (ref && ref.mood || '').trim() },
+        { label: '⭐ 잘한 일', val: (ref && ref.good_things || '').trim() },
+        { label: '💡 아쉬운 점', val: (ref && ref.regrets || '').trim() },
+        { label: '🎯 다짐', val: (ref && ref.tomorrow_goal || '').trim() }
+      ].filter(f => f.val.length > 0);
+
+      if (refFields.length > 0) reflectionDays++;
+
+      const hasAnyRecord = hasOneThing || dayTodos.length > 0 || refFields.length > 0;
+
+      html += `<div style="background:#FAF8F4; border:1px solid #EAE2D6; border-radius:10px; padding:12px; margin-bottom:10px; box-sizing:border-box;">`;
+      html += `<div style="font-size:13.5px; font-weight:700; color:#2A2622; margin-bottom:6px;">${escapeLast7Html(d.label)}</div>`;
+
+      if (!hasAnyRecord) {
+        html += `<div style="font-size:13px; color:#9C9184;">기록 없음</div>`;
+      } else {
+        if (hasOneThing) {
+          const badge = ot.done
+            ? '<span style="font-size:11px; background:#E4EFE8; color:#2F6B4F; padding:2px 7px; border-radius:99px; font-weight:700; white-space:nowrap;">✓ 완료</span>'
+            : '<span style="font-size:11px; background:#EFEAE0; color:#7A6F62; padding:2px 7px; border-radius:99px; font-weight:600; white-space:nowrap;">미완료</span>';
+          html += `<div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; background:#FFFFFF; border-radius:8px; padding:7px 10px; margin-bottom:6px; border:1px solid #EFEAE0;">
+            <span style="font-size:13px; color:#2A2622; font-weight:600; word-break:keep-all; overflow-wrap:break-word;">⭐ ${escapeLast7Html(ot.text.trim())}</span>
+            ${badge}
+          </div>`;
+        }
+
+        if (doneTodos.length > 0 || undoneCount > 0) {
+          html += `<div style="margin-bottom:6px;">`;
+          doneTodos.forEach(t => {
+            const icon = catIcons[t.category] || '•';
+            html += `<div style="font-size:13px; color:#3E3832; padding:2px 0; line-height:1.45; word-break:keep-all; overflow-wrap:break-word;">${icon} ${escapeLast7Html(t.text)}</div>`;
+          });
+          if (undoneCount > 0) {
+            html += `<div style="font-size:12px; color:#9C9184; margin-top:2px;">미완료 ${undoneCount}개</div>`;
+          }
+          html += `</div>`;
+        }
+
+        if (refFields.length > 0) {
+          html += `<div style="border-top:1px dashed #E4DCCF; padding-top:6px; margin-top:6px;">`;
+          refFields.forEach(f => {
+            html += `<div style="font-size:12.5px; color:#4A433C; line-height:1.5; margin-bottom:3px; word-break:keep-all; overflow-wrap:break-word;"><strong>${f.label}:</strong> ${escapeLast7Html(f.val)}</div>`;
+          });
+          html += `</div>`;
+        }
+      }
+
+      html += `</div>`;
+    });
+
+    summaryEl.textContent = `7일 중 원씽 완료 ${oneThingDoneDays}일 · 할 일 완료 ${totalTodosDone}개 · 성찰 작성 ${reflectionDays}일`;
+    listEl.innerHTML = html;
+  } catch (e) {
+    console.error('[지난 7일 돌아보기 오류]', e);
+    summaryEl.textContent = '';
+    listEl.innerHTML = '<div style="text-align:center; padding:16px; color:#8C3B32; font-size:13px;">기록을 불러오지 못했어요</div>';
+  }
+}
+
+// ── 작업 C: 남은 일 → 내일로 ──
+function getMovableRemainingTodos() {
+  const result = [];
+  if (!todos || typeof todos !== 'object') return result;
+  Object.keys(todos).forEach(cat => {
+    const arr = todos[cat] || [];
+    arr.forEach(t => {
+      if (t && !t.done && !t.is_recurring) {
+        result.push(t);
+      }
+    });
+  });
+  return result;
+}
+
+function updateMoveTomorrowBtn() {
+  const barEl = document.getElementById('move-tomorrow-bar');
+  const btnEl = document.getElementById('move-tomorrow-btn');
+  if (!barEl || !btnEl) return;
+
+  const isViewingToday = todayStr(currentDate) === todayStr(new Date());
+  const movable = getMovableRemainingTodos();
+  if (isViewingToday && movable.length > 0) {
+    btnEl.textContent = `↪ 남은 일 ${movable.length}개 내일로`;
+    barEl.style.display = 'flex';
+  } else {
+    barEl.style.display = 'none';
+  }
+}
+
+async function moveRemainingTodosToTomorrow() {
+  if (!window.currentUserId || typeof sb === 'undefined') return;
+  const movable = getMovableRemainingTodos();
+  const count = movable.length;
+  if (count === 0) return;
+
+  if (!confirm(`오늘 못 한 ${count}개를 내일로 옮길까요? (완료한 일은 그대로 남아요)`)) return;
+
+  const btnEl = document.getElementById('move-tomorrow-btn');
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = '옮기는 중...';
+  }
+
+  const todayDateStr = todayStr(currentDate);
+  const tomorrowDate = new Date(currentDate);
+  tomorrowDate.setDate(tomorrowDate.getDate() + 1);
+  const tomorrowDateStr = todayStr(tomorrowDate);
+  const ids = movable.map(t => t.id);
+
+  try {
+    const { error } = await sb
+      .from('todos')
+      .update({
+        log_date: tomorrowDateStr,
+        carried_from: todayDateStr
+      })
+      .in('id', ids)
+      .eq('user_id', currentUserId);
+
+    if (error) {
+      throw error;
+    }
+
+    await loadData();
+    showToast(`${count}개를 내일로 옮겼어요`);
+  } catch (e) {
+    console.error('[남은 일 내일로 이동 오류]', e);
+    showToast('내일로 옮기는 중 오류가 발생했어요 😢');
+    try { await loadData(); } catch (_) {}
+  } finally {
+    if (btnEl) btnEl.disabled = false;
+    updateMoveTomorrowBtn();
+  }
+}
+
+function initMoveTomorrowWatcher() {
+  const todoListEl = document.getElementById('todoList');
+  if (todoListEl && typeof MutationObserver !== 'undefined') {
+    const obs = new MutationObserver(() => {
+      updateMoveTomorrowBtn();
+    });
+    obs.observe(todoListEl, { childList: true, subtree: true });
+  }
+  const dateDisplayEl = document.getElementById('dateDisplay');
+  if (dateDisplayEl && typeof MutationObserver !== 'undefined') {
+    const dateObs = new MutationObserver(() => {
+      updateMoveTomorrowBtn();
+    });
+    dateObs.observe(dateDisplayEl, { childList: true, characterData: true, subtree: true });
+  }
+  updateMoveTomorrowBtn();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initMoveTomorrowWatcher);
+} else {
+  initMoveTomorrowWatcher();
+}
+
+// ── 작업 D: AI로 4칸 정리 (스위치 OFF) ──
+function updateYesterdayAiOrganizeVisibility() {
+  const boxEl = document.getElementById('yref-ai-box');
+  if (!boxEl) return;
+  boxEl.style.display = ENABLE_AI_REFLECTION_ORGANIZE ? 'block' : 'none';
+}
+
+async function organizeYesterdayReflectionAI() {
+  if (!ENABLE_AI_REFLECTION_ORGANIZE) return;
+  const freeEl = document.getElementById('yref-free-input');
+  const btnEl = document.getElementById('yref-ai-btn');
+  if (!freeEl) return;
+
+  const freeText = freeEl.value.trim();
+  if (!freeText) {
+    showToast('먼저 자유롭게 내용을 입력해 주세요');
+    return;
+  }
+
+  stopYesterdayVoice();
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = '✨ 정리하는 중...';
+  }
+
+  try {
+    const resp = await fetch(
+      'https://qxqkpgkiuzdvkdieqynf.supabase.co/functions/v1/ai-analysis',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF4cWtwZ2tpdXpkdmtkaWVxeW5mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ3MjI3OTAsImV4cCI6MjA5MDI5ODc5MH0.T6FT8YQKAPwIgPfKU1guaRx-izWvta7fM1nLMuzggZI'
+        },
+        body: JSON.stringify({
+          type: 'reflectionOrganize',
+          text: freeText,
+          date: getYesterdayDateStr()
+        })
+      }
+    );
+
+    if (!resp.ok) {
+      throw new Error('HTTP ' + resp.status);
+    }
+
+    const raw = await resp.json();
+    let parsed = raw;
+    if (raw && typeof raw.result === 'string') {
+      const cleaned = raw.result.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+      parsed = JSON.parse(cleaned);
+    }
+
+    const validObj = parsed && typeof parsed === 'object' && !Array.isArray(parsed) && (
+      typeof parsed.gratitude === 'string' ||
+      typeof parsed.good === 'string' ||
+      typeof parsed.regret === 'string' ||
+      typeof parsed.pledge === 'string'
+    );
+
+    if (!validObj) {
+      throw new Error('Invalid JSON structure');
+    }
+
+    const el1 = document.getElementById('yref1');
+    const el2 = document.getElementById('yref2');
+    const el3 = document.getElementById('yref3');
+    const el4 = document.getElementById('yref4');
+    if (el1) el1.value = typeof parsed.gratitude === 'string' ? parsed.gratitude : '';
+    if (el2) el2.value = typeof parsed.good === 'string' ? parsed.good : '';
+    if (el3) el3.value = typeof parsed.regret === 'string' ? parsed.regret : '';
+    if (el4) el4.value = typeof parsed.pledge === 'string' ? parsed.pledge : '';
+  } catch (e) {
+    console.error('[AI 4칸 정리 오류]', e);
+    showToast('AI 정리에 실패했어요');
+  } finally {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.textContent = '✨ AI로 4칸 정리';
+    }
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', updateYesterdayAiOrganizeVisibility);
+} else {
+  updateYesterdayAiOrganizeVisibility();
 }
 </script>
 <script>
