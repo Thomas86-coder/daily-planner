@@ -2125,6 +2125,7 @@ body {
       </div>
     </div>
   </div>
+  <div id="tabbar-page-dots" aria-label="하단 탭 페이지"><button type="button" class="tabbar-dot active" data-page="0" aria-label="1쪽"></button><button type="button" class="tabbar-dot" data-page="1" aria-label="2쪽"></button></div>
 
   <!-- MAIN -->
   <main class="main-content">
@@ -6976,6 +6977,102 @@ function prefillWeeklyOneThingFromAI(aiText) {
 }
 
 /* ===== DATEBAR-NAV END ===== */
+
+/* ===== TABBAR-PAGING START ===== */
+
+#tabbar-page-dots {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  /* 4개씩 2쪽 넘김 탭바 */
+  .main-nav-container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: env(safe-area-inset-bottom) !important;
+    border-top: none !important;
+    scroll-snap-type: x mandatory !important;
+    overscroll-behavior-x: contain !important;
+    scrollbar-width: none !important;
+    height: calc(64px + env(safe-area-inset-bottom)) !important;
+    min-height: calc(64px + env(safe-area-inset-bottom)) !important;
+    max-height: calc(64px + env(safe-area-inset-bottom)) !important;
+  }
+  .main-nav-container::-webkit-scrollbar {
+    display: none !important;
+  }
+  .main-nav-container .nav-card,
+  .main-nav-container .nav-card-buttons {
+    display: contents !important;
+  }
+  .main-nav-container .nav-btn {
+    flex: 0 0 auto !important;
+    width: calc(100vw / 4) !important;
+    min-width: calc(100vw / 4) !important;
+    max-width: calc(100vw / 4) !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+    font-size: 11px !important;
+    line-height: 14px !important;
+  }
+  .main-nav-container .nav-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  /* 1번째(목표관리)와 5번째(주간) 탭에만 스냅 */
+  #nav-goals,
+  #nav-weekly {
+    scroll-snap-align: start !important;
+    scroll-snap-stop: always !important;
+  }
+
+  /* 쪽 표시 점 2개 (탭바 바로 위 고정, 높이 12px) */
+  #tabbar-page-dots {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: calc(64px + env(safe-area-inset-bottom)) !important;
+    height: 12px !important;
+    min-height: 12px !important;
+    max-height: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    background: var(--t-surface) !important;
+    border-top: 1px solid var(--t-line) !important;
+    z-index: 101 !important;
+    box-sizing: border-box !important;
+    transform: translateZ(0) !important;
+    will-change: transform !important;
+  }
+  #tabbar-page-dots .tabbar-dot {
+    width: 6px !important;
+    height: 6px !important;
+    min-width: 6px !important;
+    min-height: 6px !important;
+    max-height: 6px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 50% !important;
+    background: #D3C8B6 !important;
+    cursor: pointer !important;
+    flex: 0 0 auto !important;
+  }
+  #tabbar-page-dots .tabbar-dot.active {
+    background: #23506B !important;
+  }
+
+  /* 페이지 하단 여백: 기존 탭바(64px) + 점 영역(12px) + 안전영역 + 16px */
+  .main-content {
+    padding-bottom: calc(64px + 12px + env(safe-area-inset-bottom) + 16px) !important;
+  }
+}
+
+/* ===== TABBAR-PAGING END ===== */
 </style>
 
 
@@ -10379,6 +10476,84 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', updateYesterdayAiOrganizeVisibility);
 } else {
   updateYesterdayAiOrganizeVisibility();
+}
+
+// ── 모바일 하단 탭바 4개씩 2쪽 넘김 ──
+function initTabbarPaging() {
+  const nav = document.querySelector('.main-nav-container');
+  const dotsWrap = document.getElementById('tabbar-page-dots');
+  if (!nav || !dotsWrap) return;
+
+  const dots = Array.from(dotsWrap.querySelectorAll('.tabbar-dot'));
+  let currentPage = 0;
+
+  const isMobile = () => window.innerWidth <= 1023;
+
+  const setActiveDot = (pageIdx) => {
+    currentPage = pageIdx === 1 ? 1 : 0;
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === currentPage);
+    });
+  };
+
+  const scrollToPage = (pageIdx, smooth) => {
+    if (!isMobile()) return;
+    const targetPage = pageIdx === 1 ? 1 : 0;
+    const targetLeft = targetPage * nav.clientWidth;
+    nav.scrollTo({
+      left: targetLeft,
+      behavior: smooth ? 'smooth' : 'auto'
+    });
+    setActiveDot(targetPage);
+  };
+
+  const syncPageToActiveTab = () => {
+    if (!isMobile()) return;
+    const btns = Array.from(nav.querySelectorAll('.nav-btn'));
+    const activeIdx = btns.findIndex(b => b.classList.contains('active'));
+    if (activeIdx >= 4) {
+      scrollToPage(1, false);
+    } else if (activeIdx >= 0) {
+      scrollToPage(0, false);
+    }
+  };
+
+  nav.addEventListener('scroll', () => {
+    if (!isMobile()) return;
+    const pageWidth = nav.clientWidth || window.innerWidth || 1;
+    const pageIdx = nav.scrollLeft >= (pageWidth / 2) ? 1 : 0;
+    if (pageIdx !== currentPage) {
+      setActiveDot(pageIdx);
+    }
+  }, { passive: true });
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      if (!isMobile()) return;
+      const pageIdx = Number(dot.getAttribute('data-page')) === 1 ? 1 : 0;
+      scrollToPage(pageIdx, true);
+    });
+  });
+
+  nav.addEventListener('click', (e) => {
+    if (!isMobile()) return;
+    if (e.target && e.target.closest('.nav-btn')) {
+      setTimeout(syncPageToActiveTab, 0);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (!isMobile()) return;
+    scrollToPage(currentPage, false);
+  });
+
+  syncPageToActiveTab();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initTabbarPaging);
+} else {
+  initTabbarPaging();
 }
 </script>
 <script>
