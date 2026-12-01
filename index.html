@@ -2,7 +2,7 @@
 <!-- saved from url=(0044)file:///Users/jaehyun/Downloads/index_6.html -->
 <html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
 <title>일정관리</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
@@ -3273,7 +3273,7 @@ function updateDateBar() {
   const dateEl = document.getElementById('dateDisplay');
   
   if (dateEl) {
-    dateEl.textContent = `${d.getFullYear()}년 ${m}월 ${day}일 (${DAYS[d.getDay()]})`;
+    dateEl.innerHTML = `<span class="db-year">${d.getFullYear()}</span><span class="db-main">${m}월 ${day}일 ${dow}요일</span>`;
   }
 }
 
@@ -6777,6 +6777,205 @@ function prefillWeeklyOneThingFromAI(aiText) {
 }
 
 /* ===== RESPONSIVE-FOLD4 END ===== */
+
+/* ===== DATEBAR-NAV START ===== */
+
+/* PC(1024px 이상): 날짜 배지 한 줄 자연스러운 표시 유지 */
+@media (min-width: 1024px) {
+  #dateDisplay .db-year::after {
+    content: '년 ';
+  }
+}
+
+/* 모바일·폴드4(max-width: 1023px): 날짜 배지 고급화 + 하단 탭바 고정 */
+@media (max-width: 1023px) {
+  /* B. 날짜 바 레이아웃 및 고급화 배지 */
+  .dbar-today-custom {
+    display: grid !important;
+    grid-template-columns: 40px minmax(0, 1fr) 40px !important;
+    align-items: center !important;
+    column-gap: 10px !important;
+    row-gap: 8px !important;
+    padding: 8px 0 !important;
+    margin-bottom: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .date-nav-custom-btn {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    border-radius: 50% !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E4DCCF !important;
+    color: #23506B !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+  .center-date-custom {
+    position: relative !important;
+    background: #23506B !important;
+    border-radius: 16px !important;
+    padding: 10px 20px !important;
+    box-shadow: 0 4px 14px rgba(35, 80, 107, 0.22) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  .center-date-custom > span:first-child {
+    display: none !important;
+  }
+  #dateDisplay {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    line-height: 1.25 !important;
+  }
+  #dateDisplay .db-year {
+    font-size: 12px !important;
+    line-height: 16px !important;
+    letter-spacing: 0.08em !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-weight: 500 !important;
+  }
+  #dateDisplay .db-main {
+    font-size: 18px !important;
+    line-height: 24px !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+  }
+  .center-date-custom .flatpickr-mobile {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    opacity: 0 !important;
+    z-index: 2 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    cursor: pointer !important;
+  }
+  #btnToday {
+    grid-column: 1 / -1 !important;
+    justify-self: center !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 6px 16px !important;
+    min-height: 36px !important;
+    border-radius: 9999px !important;
+    font-size: 13px !important;
+    line-height: 18px !important;
+    font-weight: 600 !important;
+    background: #EDE7F3 !important;
+    color: #23506B !important;
+  }
+
+  /* C. 하단 탭바 높이 고정 및 흔들림 방지 */
+  .sidebar,
+  .mob-tabbar {
+    display: none !important;
+  }
+  .main-nav-container {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: calc(64px + env(safe-area-inset-bottom)) !important;
+    min-height: calc(64px + env(safe-area-inset-bottom)) !important;
+    max-height: calc(64px + env(safe-area-inset-bottom)) !important;
+    padding: 0 4px env(safe-area-inset-bottom) 4px !important;
+    margin: 0 !important;
+    background: var(--t-surface) !important;
+    border-top: 1px solid var(--t-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    z-index: 100 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: none !important;
+    grid-template-columns: none !important;
+    box-sizing: border-box !important;
+    transform: translateZ(0) !important;
+    will-change: transform !important;
+  }
+  .main-nav-container::-webkit-scrollbar {
+    display: none !important;
+  }
+  .main-nav-container .nav-card,
+  .main-nav-container .nav-card-buttons {
+    display: contents !important;
+  }
+  .main-nav-container .nav-card-title {
+    display: none !important;
+  }
+  .main-nav-container .nav-btn {
+    flex: 1 0 64px !important;
+    min-width: 64px !important;
+    max-width: 96px !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+    margin: 0 !important;
+    padding: 6px 4px 4px 4px !important;
+    border: none !important;
+    border-bottom: 3px solid transparent !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    font-size: 11px !important;
+    line-height: 14px !important;
+    font-weight: 600 !important;
+    color: var(--t-muted) !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+  }
+  .main-nav-container .nav-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+    flex-shrink: 0 !important;
+  }
+  .main-nav-container .nav-btn.active {
+    color: #23506B !important;
+    border-bottom-color: #23506B !important;
+    background: transparent !important;
+  }
+  .main-nav-container .nav-btn.active svg {
+    stroke: #23506B !important;
+  }
+
+  /* 페이지 하단 여백: 탭바 높이 + 16px */
+  .main-content {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom) + 16px) !important;
+  }
+}
+
+/* ===== DATEBAR-NAV END ===== */
 </style>
 
 
