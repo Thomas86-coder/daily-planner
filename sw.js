@@ -1,4 +1,4 @@
-const CACHE_NAME = 'life-management-v2';
+const CACHE_NAME = 'life-management-v3';
 const CACHED_URLS = [
   './',
   './index.html',
@@ -30,8 +30,11 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) {
     return;
   }
+  const fetchReq = event.request.mode === 'navigate'
+    ? fetch(event.request, { cache: 'no-store' })
+    : fetch(event.request);
   event.respondWith(
-    fetch(event.request)
+    fetchReq
       .then((response) => {
         // 성공한 응답을 캐시에도 저장
         const clone = response.clone();

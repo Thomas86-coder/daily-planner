@@ -7116,6 +7116,38 @@ function prefillWeeklyOneThingFromAI(aiText) {
   }
 }
 /* ===== TABBAR-SLIM END ===== */
+
+/* ===== TABBAR-SLIM2 START ===== */
+@media (max-width: 1023px) {
+  .main-nav-container {
+    height: calc(50px + env(safe-area-inset-bottom)) !important;
+    min-height: calc(50px + env(safe-area-inset-bottom)) !important;
+    max-height: calc(50px + env(safe-area-inset-bottom)) !important;
+  }
+  .main-nav-container .nav-btn {
+    height: 50px !important;
+    min-height: 50px !important;
+    max-height: 50px !important;
+    padding-top: 9px !important;
+    padding-bottom: 3px !important;
+    gap: 2px !important;
+    justify-content: center !important;
+  }
+  #tabbar-page-dots {
+    bottom: calc(50px + env(safe-area-inset-bottom) - 8px) !important;
+    background: transparent !important;
+    border-top: none !important;
+    pointer-events: none !important;
+    z-index: 102 !important;
+  }
+  #tabbar-page-dots .tabbar-dot {
+    pointer-events: auto !important;
+  }
+  .main-content {
+    padding-bottom: calc(50px + env(safe-area-inset-bottom) + 16px) !important;
+  }
+}
+/* ===== TABBAR-SLIM2 END ===== */
 </style>
 
 
