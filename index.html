@@ -6173,7 +6173,7 @@ function prefillWeeklyOneThingFromAI(aiText) {
     line-height: 1.3 !important;
   }
 
-  /* 입력칸·버튼 터치 영역 (최소 44px, 모바일 확대 방지 15px 이상) */
+  /* 입력칸·버튼 터치 영역 (최소 44px, iPhone 확대 방지는 16px 이상이어야 함) */
   input[type="text"]:not(#dateInputH):not(#taskDateInputH),
   input[type="email"],
   input[type="password"],
@@ -6184,7 +6184,7 @@ function prefillWeeklyOneThingFromAI(aiText) {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
-    font-size: 15px !important;
+    font-size: 16px !important;
     line-height: 1.5 !important;
   }
   input[type="checkbox"] {
@@ -7148,6 +7148,18 @@ function prefillWeeklyOneThingFromAI(aiText) {
   }
 }
 /* ===== TABBAR-SLIM2 END ===== */
+
+/* ===== IOS-NO-ZOOM START =====
+   iPhone Safari는 글자 16px 미만 입력칸을 누르면 화면을 확대하고, 확대된 채로 남아
+   윗줄(이메일·로그아웃)과 날짜 화살표가 화면 밖으로 잘린다. 휴대폰에서만 16px로 맞춘다. */
+@media (max-width: 768px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+/* ===== IOS-NO-ZOOM END ===== */
 </style>
 
 
