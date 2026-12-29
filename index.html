@@ -2089,6 +2089,9 @@ body {
         <button class="nav-btn" id="nav-goals" onclick="navigate('goals')">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-target" style="width:16px;height:16px;"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> 목표관리
         </button>
+        <button class="nav-btn" id="nav-routines" onclick="navigate('routines')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg> 루틴관리
+        </button>
         <button class="nav-btn" id="nav-projects" onclick="navigate('projects')">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder-kanban" style="width:16px;height:16px;"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/></svg> 프로젝트
         </button>
@@ -2580,7 +2583,7 @@ body {
     <div id="page-goals" style="display:none;padding:20px;">
       <div class="review-header" style="margin-bottom: 8px;">
         <h2>목표 관리</h2>
-        <p style="margin-top:4px;">연간 목표 및 월간 실천계획을 관리합니다.</p>
+        <p style="margin-top:4px;">올해와 이번 달에 이룰 것을 정해요.</p>
       </div>
 
       <!-- 신규: 연간 원씽 섹션 -->
@@ -2618,50 +2621,6 @@ body {
 
       <div class="goals-layout-ver">
         
-        <!-- 카드 1: 월간 데일리 루틴 -->
-        <div class="gc-card theme-purple collapsed">
-          <div class="gc-header" onclick="this.parentElement.classList.toggle('collapsed')">
-            <div class="gc-title-wrap">
-              <div class="gc-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-repeat"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
-              </div>
-              <div>
-                <h3 class="gc-title">월간 데일리 루틴 <span class="chevron">▼</span></h3>
-                <p class="gc-desc" id="routine-month-desc">4월 매일 실천할 루틴</p>
-              </div>
-            </div>
-          </div>
-          <div class="gc-body">
-            <div style="display:flex; gap:10px; margin-bottom: 16px;">
-              <button id="toggle-weekday" class="btn-gc btn-primary" onclick="setRoutineDayType('weekday')" style="flex:1;">평일 (월~금)</button>
-              <button id="toggle-weekend" class="btn-gc btn-gray-light" onclick="setRoutineDayType('weekend')" style="flex:1;">주말 (토~일)</button>
-            </div>
-            <div class="routine-cols">
-              <div class="r-col">
-                <div class="r-col-head tc-morning"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M2 12h2"/><path d="m4.93 19.07 1.41-1.41"/><path d="M12 20v2"/><path d="m19.07 19.07-1.41-1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="m14 14-4-4"/><circle cx="12" cy="12" r="4"/></svg> 모닝루틴</span> <span class="r-col-cnt" id="cnt-morning">0/10</span></div>
-                <div id="ro-list-morning"></div>
-                <button class="add-routine-dash" onclick="addGoalRoutine('morning')">+ 모닝루틴 추가</button>
-              </div>
-              <div class="r-col">
-                <div class="r-col-head tc-daytime"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> 데이타임 루틴</span> <span class="r-col-cnt" id="cnt-daytime">0/10</span></div>
-                <div id="ro-list-daytime"></div>
-                <button class="add-routine-dash" onclick="addGoalRoutine('daytime')">+ 데이타임 루틴 추가</button>
-              </div>
-              <div class="r-col">
-                <div class="r-col-head tc-night"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> 나이트루틴</span> <span class="r-col-cnt" id="cnt-night">0/10</span></div>
-                <div id="ro-list-night"></div>
-                <button class="add-routine-dash" onclick="addGoalRoutine('night')">+ 나이트루틴 추가</button>
-              </div>
-            </div>
-            <div class="gc-footer">
-              <button class="btn-gc btn-gray-light" onclick="copyLastMonthRoutines()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> 전월 루틴 복사</button>
-              <div style="display:flex; gap:8px;">
-                <button class="btn-gc btn-primary" onclick="saveMonthlyGoalRoutines()">저장하기</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
         <!-- 카드 2: 연간 목표 -->
         <div class="gc-card theme-indigo">
           <div class="gc-header" onclick="this.parentElement.classList.toggle('collapsed')">
@@ -2927,6 +2886,64 @@ body {
 
   
     <!-- === 반복업무 뷰 === -->
+    <div id="page-routines" style="display:none;padding:20px;">
+      <div class="review-header" style="margin-bottom: 20px;">
+        <h2 style="white-space:nowrap;">루틴 관리</h2>
+        <p style="margin-top:4px;">매달 실천할 모닝·데이타임·나이트 루틴을 정해요. 오늘 화면에 나타나요.</p>
+      </div>
+      <div class="goals-layout-ver">
+        <!-- 카드 1: 월간 데일리 루틴 -->
+        <div class="gc-card theme-purple">
+          <div class="gc-header" style="cursor:default;">
+            <div class="gc-title-wrap">
+              <div class="gc-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-repeat"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+              </div>
+              <div>
+                <h3 class="gc-title">월간 데일리 루틴</h3>
+                <p class="gc-desc" id="routine-month-desc">4월 매일 실천할 루틴</p>
+              </div>
+            </div>
+            <div class="gc-nav">
+              <button class="gc-nav-btn" onclick="changeRoutineMonth(-1)" aria-label="이전 달">&lt;</button>
+              <span class="gc-nav-txt" id="routine-month-txt"></span>
+              <button class="gc-nav-btn" onclick="changeRoutineMonth(1)" aria-label="다음 달">&gt;</button>
+            </div>
+          </div>
+          <div class="gc-body">
+            <div style="display:flex; gap:10px; margin-bottom: 16px;">
+              <button id="toggle-weekday" class="btn-gc btn-primary" onclick="setRoutineDayType('weekday')" style="flex:1;">평일 (월~금)</button>
+              <button id="toggle-weekend" class="btn-gc btn-gray-light" onclick="setRoutineDayType('weekend')" style="flex:1;">주말 (토~일)</button>
+            </div>
+            <div class="routine-cols">
+              <div class="r-col">
+                <div class="r-col-head tc-morning"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M2 12h2"/><path d="m4.93 19.07 1.41-1.41"/><path d="M12 20v2"/><path d="m19.07 19.07-1.41-1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="m14 14-4-4"/><circle cx="12" cy="12" r="4"/></svg> 모닝루틴</span> <span class="r-col-cnt" id="cnt-morning">0/10</span></div>
+                <div id="ro-list-morning"></div>
+                <button class="add-routine-dash" onclick="addGoalRoutine('morning')">+ 모닝루틴 추가</button>
+              </div>
+              <div class="r-col">
+                <div class="r-col-head tc-daytime"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> 데이타임 루틴</span> <span class="r-col-cnt" id="cnt-daytime">0/10</span></div>
+                <div id="ro-list-daytime"></div>
+                <button class="add-routine-dash" onclick="addGoalRoutine('daytime')">+ 데이타임 루틴 추가</button>
+              </div>
+              <div class="r-col">
+                <div class="r-col-head tc-night"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> 나이트루틴</span> <span class="r-col-cnt" id="cnt-night">0/10</span></div>
+                <div id="ro-list-night"></div>
+                <button class="add-routine-dash" onclick="addGoalRoutine('night')">+ 나이트루틴 추가</button>
+              </div>
+            </div>
+            <div class="gc-footer">
+              <button class="btn-gc btn-gray-light" onclick="copyLastMonthRoutines()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> 전월 루틴 복사</button>
+              <div style="display:flex; gap:8px;">
+                <span id="routine-unsaved" style="display:none; align-self:center; font-size:var(--fs-13); font-weight:600; color:#8C3B32;">저장하지 않은 변경이 있어요</span>
+                <button class="btn-gc btn-primary" onclick="saveMonthlyGoalRoutines()">저장하기</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div id="page-recurring" style="display:none;padding:20px 28px;">
       <div class="page-recurring-wrapper">
         <div class="pr-header-area">
@@ -3999,13 +4016,13 @@ function renderRoutines() {
       emptyMsg.id = 'emptyRoutineMsg';
       emptyMsg.style = "text-align:center; padding:30px; color:#7A6F62; font-size:var(--fs-14); background:#F0EAE0; border-radius:12px; border:1px dashed #D3C8B6; margin-top:16px;";
       emptyMsg.innerHTML = `
-        <div style="margin-bottom:12px">목표관리에서 이번 달 루틴을 등록해주세요</div>
+        <div style="margin-bottom:12px">루틴관리에서 이번 달 루틴을 등록해주세요</div>
         <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
           <button onclick="importRecentRoutinesToToday(this)" style="padding:8px 16px; background:#EDE7F3; color:#6B4E8C; border:1px solid #6B4E8C; border-radius:8px; font-weight:600; cursor:pointer;">
             📋 지난 루틴 가져오기
           </button>
-          <button onclick="navigate('goals')" style="padding:8px 16px; background:var(--gradient); color:white; border:none; border-radius:8px; font-weight:600; cursor:pointer;">
-            목표관리로 이동
+          <button onclick="navigate('routines')" style="padding:8px 16px; background:var(--gradient); color:white; border:none; border-radius:8px; font-weight:600; cursor:pointer;">
+            루틴관리로 이동
           </button>
         </div>
       `;
@@ -4443,7 +4460,7 @@ async function goToday() {
 }
 
 // ── 네비게이션 ──
-const PAGES = ['today','weekly','monthly','yearly','goals','projects','recurring','completed'];
+const PAGES = ['today','weekly','monthly','yearly','goals','routines','projects','recurring','completed'];
 function navigate(page) {
   document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
   const navEl = document.getElementById('nav-' + page);
@@ -4461,6 +4478,7 @@ function navigate(page) {
     else if (page === 'monthly') loadMonthlyPage();
     else if (page === 'yearly') loadYearlyPage();
     else if (page === 'goals') loadGoalsData();
+    else if (page === 'routines' && !hasUnsavedRoutines()) loadGoalRoutines(); // 저장 안 한 변경은 남겨 둔다
     else if (page === 'projects') loadProjectsData();
     else if (page === 'recurring') loadRecurringTasks();
     else if (page === 'completed') { ch_searchCompleted(); ch_loadOneThingHistory(); }
@@ -4478,15 +4496,14 @@ function navigate(page) {
 // ── 목표 관리 (Goals) ──
 let goalsYear = new Date().getFullYear();
 let goalsMonth = new Date().getMonth() + 1; // 1-12
+let routineYear = goalsYear;      // 루틴 관리 화면에서 보는 연·월
+let routineMonth = goalsMonth;
 
 function updateGoalsNavUI() {
   const yTxt = document.getElementById('gc-year-txt');
   if(yTxt) yTxt.textContent = `${goalsYear}년`;
   const mTxt = document.getElementById('gc-month-txt');
   if(mTxt) mTxt.textContent = `${goalsYear}년 ${goalsMonth}월`;
-  
-  const routineDesc = document.getElementById('routine-month-desc');
-  if(routineDesc) routineDesc.textContent = `${goalsMonth}월 매일 실천할 루틴`;
   
   const planDesc = document.getElementById('plan-month-desc');
   if(planDesc) planDesc.textContent = `${goalsYear}년 ${goalsMonth}월 실천 계획 & 결과`;
@@ -4532,6 +4549,23 @@ function renderGoalRoutines() {
     if(box) box.innerHTML = html[t] || '<div style="color:var(--text-muted);font-size:var(--fs-12);padding:8px 0;text-align:center;">루틴이 없습니다.</div>';
     if(cntEl) cntEl.textContent = `${cnt[t]}/10`;
   });
+  const unsaved = document.getElementById('routine-unsaved');
+  if (unsaved) unsaved.style.display = hasUnsavedRoutines() ? '' : 'none';
+}
+
+function hasUnsavedRoutines() {
+  if (!goalRoutineCtx) return false;
+  const now = currentGoalRoutines.filter(r => r.is_active !== false).map(r => r.id);
+  return now.length !== goalRoutineCtx.ids.size || now.some(id => !goalRoutineCtx.ids.has(id));
+}
+
+function changeRoutineMonth(delta) {
+  if (goalRoutineSaving) return;
+  if (hasUnsavedRoutines() && !confirm('저장하지 않은 루틴 변경이 있어요. 저장하지 않고 이동할까요?')) return;
+  const d = new Date(routineYear, routineMonth - 1 + delta, 1);
+  routineYear = d.getFullYear();
+  routineMonth = d.getMonth() + 1;
+  loadGoalRoutines();
 }
 
 function addGoalRoutine(timeOfDay) {
@@ -4570,8 +4604,8 @@ function _confirmAddRoutine(inputEl, timeOfDay) {
     time_of_day: timeOfDay,
     sort_order: currentGoalRoutines.filter(x => x.time_of_day === timeOfDay).length + 1,
     is_active: true,
-    month: goalsMonth,
-    year: goalsYear
+    month: routineMonth,
+    year: routineYear
   });
   renderGoalRoutines();
 }
@@ -4668,8 +4702,8 @@ async function copyLastMonthRoutines() {
   const ctx = goalRoutineCtx;
   if (!ctx) return;
   showLoading();
-  let prevMonth = goalsMonth - 1;
-  let prevYear = goalsYear;
+  let prevMonth = routineMonth - 1;
+  let prevYear = routineYear;
   if(prevMonth < 1) {
     prevMonth = 12;
     prevYear--;
@@ -4692,8 +4726,8 @@ async function copyLastMonthRoutines() {
       time_of_day: r.time_of_day,
       sort_order: r.sort_order,
       is_active: true,
-      month: goalsMonth,
-      year: goalsYear,
+      month: routineMonth,
+      year: routineYear,
       day_type: currentRoutineDayType
     }));
     currentGoalRoutines = copied;
@@ -4994,6 +5028,8 @@ async function generateMonthlyResultAI(category) {
 let currentRoutineDayType = 'weekday';
 
 function setRoutineDayType(type) {
+  if (goalRoutineSaving || type === currentRoutineDayType) return;
+  if (hasUnsavedRoutines() && !confirm('저장하지 않은 루틴 변경이 있어요. 저장하지 않고 이동할까요?')) return;
   currentRoutineDayType = type;
   const btnWeekday = document.getElementById('toggle-weekday');
   const btnWeekend = document.getElementById('toggle-weekend');
@@ -5011,8 +5047,10 @@ function setRoutineDayType(type) {
 
 async function loadGoalRoutines() {
   const seq = ++goalRoutineSeq;
-  const year = goalsYear, month = goalsMonth, dayType = currentRoutineDayType;
+  const year = routineYear, month = routineMonth, dayType = currentRoutineDayType;
   goalRoutineCtx = null;
+  document.getElementById('routine-month-txt').textContent = year + '년 ' + month + '월';
+  document.getElementById('routine-month-desc').textContent = month + '월에 실천할 루틴';
   let data = null;
   try {
     const res = await sb
@@ -5041,7 +5079,6 @@ async function loadGoalsData() {
   const docs = loadGoalDocs();
   await loadYearlyOneThings();
   await loadMonthlyOneThings();
-  await loadGoalRoutines();
   await docs;
 }
 
@@ -6306,6 +6343,7 @@ function prefillWeeklyOneThingFromAI(aiText) {
   #page-yearly,
   #page-projects,
   #page-goals,
+  #page-routines,
   #page-recurring,
   #page-completed {
     padding: 0 !important;
@@ -6342,6 +6380,7 @@ function prefillWeeklyOneThingFromAI(aiText) {
   .pr-header-text h2,
   #page-goals h1,
   #page-goals h2,
+  #page-routines h2,
   #page-completed h1,
   #page-completed h2 {
     font-size: 22px !important;
@@ -6740,6 +6779,7 @@ function prefillWeeklyOneThingFromAI(aiText) {
   #page-yearly,
   #page-projects,
   #page-goals,
+  #page-routines,
   #page-recurring,
   #page-completed {
     padding: 0 !important;
@@ -6776,6 +6816,7 @@ function prefillWeeklyOneThingFromAI(aiText) {
   .pr-header-text h2,
   #page-goals h1,
   #page-goals h2,
+  #page-routines h2,
   #page-completed h1,
   #page-completed h2 {
     font-size: 24px !important;
@@ -7451,7 +7492,7 @@ function prefillWeeklyOneThingFromAI(aiText) {
   }
   #app-wrapper .main-nav-container .nav-btn:focus-visible { outline: 2px solid var(--t-accent); outline-offset: 1px; }
   #app-wrapper .main-content { grid-column: 2; grid-row: 2; margin: 0; padding: 0 0 60px; }
-  #page-weekly, #page-monthly, #page-yearly, #page-projects, #page-goals, #page-recurring, #page-completed { padding: 0 !important; }
+  #page-weekly, #page-monthly, #page-yearly, #page-projects, #page-goals, #page-routines, #page-recurring, #page-completed { padding: 0 !important; }
 }
 
 @media (min-width: 1024px) and (max-width: 1279px) {
@@ -7465,6 +7506,12 @@ function prefillWeeklyOneThingFromAI(aiText) {
 #page-projects .pp-content-area, #page-recurring .pr-content-area { background: transparent !important; }
 #page-recurring .pr-header-area { border-bottom-color: var(--t-line) !important; }
 #page-recurring .pr-header-text h2 { color: var(--t-accent) !important; }
+/* 하단 탭: 첫 쪽 5개(목표·루틴·프로젝트·반복·오늘), 둘째 쪽 4개 */
+@media (max-width: 1023px) {
+  .main-nav-container .nav-card:not(.review) .nav-btn {
+    width: calc(100vw / 5) !important; min-width: calc(100vw / 5) !important; max-width: calc(100vw / 5) !important;
+  }
+}
 /* ===== DESKTOP-SIDEBAR END ===== */
 </style>
 
@@ -7483,6 +7530,64 @@ const MONTH_LABEL = ['1월','2월','3월','4월','5월','6월','7월','8월','9�
 
 function fmtDateStr(d) {
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+// 루틴 실천율 = 체크한 횟수 / 해야 했던 횟수
+//  - 평일 루틴은 평일만, 주말 루틴은 주말만, 오늘까지 지나간 날만 센다
+//  - 루틴을 만들기 전 날짜와 숨긴 루틴은 체크 기록이 있을 때만 센다
+function computeRoutineStats(rows, logs, startStr, endStr, todayS) {
+  const logMap = new Map();
+  logs.forEach(l => logMap.set(l.routine_id + '|' + l.log_date, !!l.done));
+  const out = { done: 0, total: 0, rate: 0, items: [], byTime: { morning: [0, 0], daytime: [0, 0], night: [0, 0] } };
+  const days = [];
+  const [y, m, d] = startStr.split('-').map(Number);
+  for (let i = 0; i < 400; i++) {
+    const day = new Date(y, m - 1, d + i);
+    const ds = fmtDateStr(day);
+    if (ds > endStr) break;
+    days.push({ ds, y: day.getFullYear(), m: day.getMonth() + 1, type: [0, 6].includes(day.getDay()) ? 'weekend' : 'weekday' });
+  }
+  rows.forEach(r => {
+    const created = r.created_at ? fmtDateStr(new Date(r.created_at)) : '';
+    let done = 0, total = 0;
+    days.forEach(x => {
+      const log = logMap.get(r.id + '|' + x.ds);
+      const due = r.is_active !== false && r.year === x.y && r.month === x.m && r.day_type === x.type
+        && x.ds >= created && x.ds <= todayS;
+      if (!due && !log) return;
+      total++;
+      if (log) done++;
+    });
+    if (!total) return;
+    out.done += done; out.total += total;
+    const t = out.byTime[r.time_of_day];
+    if (t) { t[0] += done; t[1] += total; }
+    out.items.push({ label: r.label || r.id, done, total });
+  });
+  out.rate = out.total ? Math.round(out.done / out.total * 100) : 0;
+  return out;
+}
+
+async function fetchRoutineStats(startStr, endStr) {
+  const { data: rows, error } = await sb.from('routines')
+    .select('id,label,time_of_day,day_type,year,month,is_active,created_at')
+    .eq('user_id', currentUserId).gte('year', +startStr.slice(0, 4)).lte('year', +endStr.slice(0, 4));
+  if (error) throw error;
+  const logs = [];
+  for (let from = 0; ; from += 1000) {   // 한 번에 1000건까지만 오므로 나눠 받는다
+    const { data, error: e } = await sb.from('routine_logs').select('id,routine_id,log_date,done')
+      .eq('user_id', currentUserId).gte('log_date', startStr).lte('log_date', endStr)
+      .order('id').range(from, from + 999);
+    if (e) throw e;
+    logs.push(...data);
+    if (data.length < 1000) break;
+  }
+  return computeRoutineStats(rows, logs, startStr, endStr, fmtDateStr(new Date()));
+}
+
+function routineTimeText(stats) {
+  const p = k => stats.byTime[k][1] ? Math.round(stats.byTime[k][0] / stats.byTime[k][1] * 100) + '%' : '-';
+  return '모닝 ' + p('morning') + ' · 데이타임 ' + p('daytime') + ' · 나이트 ' + p('night');
 }
 
 function rateColor(rate) {
@@ -7722,33 +7827,12 @@ async function generateWeeklyAIReview(weekStart, weekEnd) {
       return `${CAT_LABEL[cat] || cat}: ${done}/${catTodos.length}개 완료`;
     }).join(', ');
 
-    // routine_logs 집계
-    const { data: logs } = await sb
-      .from('routine_logs')
-      .select('*')
-      .eq('user_id', currentUserId)
-      .gte('log_date', weekStart)
-      .lte('log_date', weekEnd);
-
-    const currentYear = new Date(weekStart).getFullYear();
-    const currentMonth = new Date(weekStart).getMonth() + 1;
-    const { data: routineRows } = await sb
-      .from('routines')
-      .select('id, label, is_active')
-      .eq('user_id', currentUserId)
-      .eq('year', currentYear)
-      .eq('month', currentMonth);
-
-    const routines = routineRows?.filter(r => r.is_active !== false || logs?.some(l => l.routine_id === r.id));
-    const routineDetails = routines?.map(r => {
-      const rLogs = logs?.filter(l => l.routine_id === r.id && l.done) || [];
-      const labelName = r.label || r.id;
-      return `${labelName}: ${rLogs.length}/7일 달성`;
-    }).join('\n') || '루틴 데이터 없음';
-
-    const totalRoutineSlots = (routines?.length || 0) * 7;
-    const completedRoutine = logs?.filter(l => l.done).length || 0;
-    const routineRate = totalRoutineSlots > 0 ? Math.round(completedRoutine/totalRoutineSlots*100) : 0;
+    // 루틴 집계
+    const routineStats = await fetchRoutineStats(weekStart, weekEnd);
+    const routineDetails = routineStats.items.map(r => `${r.label}: ${r.done}/${r.total}일 달성`).join('\n') || '루틴 데이터 없음';
+    const totalRoutineSlots = routineStats.total;
+    const completedRoutine = routineStats.done;
+    const routineRate = routineStats.rate;
 
     // reflections 수집 (mood, good_things, regrets, tomorrow_goal 사용)
     const { data: reflections } = await sb
@@ -7916,17 +8000,14 @@ async function generateMonthlyAIReview(startStr, endStr) {
   btn.innerHTML = '⏳ 분석 중...';
 
   try {
-    const [{ data: todos }, { data: logs }, { data: reflects }] = await Promise.all([
+    const [{ data: todos }, { data: reflects }] = await Promise.all([
       sb.from('todos').select('done').eq('user_id', currentUserId).gte('log_date', startStr).lte('log_date', endStr),
-      sb.from('routine_logs').select('done').eq('user_id', currentUserId).gte('log_date', startStr).lte('log_date', endStr),
       sb.from('reflections').select('log_date').eq('user_id', currentUserId).gte('log_date', startStr).lte('log_date', endStr)
     ]);
 
     const totalTasks = todos?.length || 0;
     const totalDone = todos?.filter(t => t.done).length || 0;
-    const routineTotal = logs?.length || 0;
-    const routineDone = logs?.filter(l => l.done).length || 0;
-    const routineRate = routineTotal > 0 ? Math.round(routineDone / routineTotal * 100) : 0;
+    const routineRate = (await fetchRoutineStats(startStr, endStr)).rate;
     const reflectDays = reflects?.length || 0;
 
     const [yyyy, mm] = startStr.split('-');
@@ -8028,9 +8109,8 @@ async function generateYearlyAIReview(startStr, endStr) {
   btn.innerHTML = '⏳ 분석 중...';
 
   try {
-    const [{ data: todos }, { data: logs }, { data: reflects }] = await Promise.all([
+    const [{ data: todos }, { data: reflects }] = await Promise.all([
       sb.from('todos').select('log_date,done').eq('user_id', currentUserId).gte('log_date', startStr).lte('log_date', endStr),
-      sb.from('routine_logs').select('log_date,done').eq('user_id', currentUserId).gte('log_date', startStr).lte('log_date', endStr),
       sb.from('reflections').select('log_date').eq('user_id', currentUserId).gte('log_date', startStr).lte('log_date', endStr)
     ]);
 
@@ -8047,9 +8127,7 @@ async function generateYearlyAIReview(startStr, endStr) {
 
     const totalTasks = todos?.length || 0;
     const totalDone = todos?.filter(t => t.done).length || 0;
-    const routineTotal = logs?.length || 0;
-    const routineDone = logs?.filter(l => l.done).length || 0;
-    const routineRate = routineTotal > 0 ? Math.round(routineDone / routineTotal * 100) : 0;
+    const routineRate = (await fetchRoutineStats(startStr, endStr)).rate;
     const reflectDays = reflects?.length || 0;
 
     const userMessage = `${THOMAS_MENTOR_PERSONA}
@@ -8161,14 +8239,11 @@ async function loadWeeklyPage() {
     `${monday.getMonth()+1}월 ${monday.getDate()}일 ~ ${sunday.getMonth()+1}월 ${sunday.getDate()}일`;
 
   // 데이터 조회
-  const currentYear = monday.getFullYear();
-  const currentMonth = monday.getMonth() + 1;
   const weekKey = getISOWeekKey(startStr);
-  const [{ data: todoData }, { data: routineData }, { data: reflectData }, { data: routinesData }, { data: savedReviewList }, { data: weeklyOneThingData }] = await Promise.all([
+  const [{ data: todoData }, { data: routineData }, { data: reflectData }, { data: savedReviewList }, { data: weeklyOneThingData }] = await Promise.all([
     sb.from('todos').select('*').eq('user_id', currentUserId).gte('log_date', startStr).lte('log_date', endStr),
     sb.from('routine_logs').select('*').eq('user_id', currentUserId).gte('log_date', startStr).lte('log_date', endStr),
     sb.from('reflections').select('*').eq('user_id', currentUserId).gte('log_date', startStr).lte('log_date', endStr).order('log_date', {ascending:false}),
-    sb.from('routines').select('*').eq('user_id', currentUserId).eq('year', currentYear).eq('month', currentMonth),
     sb.from('ai_reviews').select('content').eq('user_id', currentUserId).eq('type', 'weekly').eq('period', weekKey).order('created_at', { ascending: false }).limit(1),
     sb.from('weekly_one_things').select('*').eq('user_id', currentUserId).eq('week_key', weekKey).maybeSingle()
   ]);
@@ -8177,31 +8252,16 @@ async function loadWeeklyPage() {
   const todos = todoData || [];
   const logs = routineData || [];
   const reflects = reflectData || [];
-  // 숨긴 루틴은 이번 주에 체크 기록이 있을 때만 센다
-  const routineMetaList = (routinesData || []).filter(r => r.is_active !== false || logs.some(l => l.routine_id === r.id));
 
   // 완료율 계산
   const doneAll = todos.filter(t => t.done).length;
   const totalAll = todos.length;
   const overallRate = totalAll > 0 ? Math.round(doneAll / totalAll * 100) : 0;
 
-  // 루틴 항목 매핑
-  const routineMap = {};
-  routineMetaList.forEach(r => {
-    routineMap[r.id] = r.label || r.title || r.name || r.id;
-  });
-  logs.forEach(l => {
-    if (!routineMap[l.routine_id]) {
-      routineMap[l.routine_id] = l.routine_id; // DB에 없는 루틴일 경우를 대비해 ID 표시
-    }
-  });
-  const weeklyRoutineItems = Object.keys(routineMap).map(id => ({ id, label: routineMap[id] }));
-
-  // 루틴 달성률 (실제 체크된 모든 로그)
-  const routineDone = logs.filter(l => l.done).length;
-  // 전체 루틴 체크가능 수는 [해당 주에 존재하는 루틴 종류 수 * 7]
-  const routineTotal = weeklyRoutineItems.length * 7;
-  const routineRate = routineTotal > 0 ? Math.round(routineDone / routineTotal * 100) : 0;
+  const routineStats = await fetchRoutineStats(startStr, endStr);
+  const routineDone = routineStats.done;
+  const routineTotal = routineStats.total;
+  const routineRate = routineStats.rate;
 
   // 카테고리별
   const cats = { work:[], job:[], growth:[], personal:[] };
@@ -8266,8 +8326,8 @@ async function loadWeeklyPage() {
         <div style="font-size:28px; font-weight:bold; color:${routineRate === 0 ? '#8C3B32' : (routineRate >= 50 ? '#2F6B4F' : '#574E45')}; margin-bottom:4px;">
           ${routineRate}%
         </div>
-        <div style="font-size:var(--fs-13); color:#7A6F62; margin-bottom:8px;">${routineDone} / ${routineTotal} 체크</div>
-        <div style="font-size:var(--fs-12); color:#9C9184;">★모닝:-% 🌙나이트:-%</div>
+        <div style="font-size:var(--fs-13); color:#7A6F62; margin-bottom:8px;">${routineDone} / ${routineTotal} 체크 (지난 날 기준)</div>
+        <div style="font-size:var(--fs-12); color:#9C9184;">${routineTimeText(routineStats)}</div>
       </div>
       
       <!-- 할일 완료율 -->
@@ -8445,9 +8505,10 @@ async function loadMonthlyPage() {
   const doneAll = totalDone;
   const totalAll = totalTasks;
   const overallRate = totalTasks > 0 ? Math.round(totalDone/totalTasks*100) : 0;
-  const routineDone = logs.filter(l=>l.done).length;
-  const routineTotal = logs.length;
-  const routineRate = routineTotal > 0 ? Math.round(routineDone/routineTotal*100) : 0;
+  const routineStats = await fetchRoutineStats(startStr, endStr);
+  const routineDone = routineStats.done;
+  const routineTotal = routineStats.total;
+  const routineRate = routineStats.rate;
   const reflectDays = reflects.length;
 
   // 요일별 생산성
@@ -8462,14 +8523,6 @@ async function loadMonthlyPage() {
     const bestR = best.total > 0 ? best.done/best.total : 0;
     return r > bestR ? {...cur, i} : best;
   }, {...dowScore[0], i:0});
-
-  // 루틴 TOP 3
-  const routineItems = [...(routines.morning||[]), ...(routines.daytime||[]), ...(routines.night||[])];
-  const routineRates = routineItems.map(r => {
-    const relevant = logs.filter(l => l.routine_id === r.id);
-    const rate = relevant.length > 0 ? Math.round(relevant.filter(l=>l.done).length / endDate.getDate() * 100) : 0;
-    return { text: r.text || r.name || r.id, rate };
-  }).sort((a,b) => b.rate - a.rate).slice(0,3);
 
   // 캘린더 그리드
   const firstDow = startDate.getDay();
@@ -8527,8 +8580,8 @@ async function loadMonthlyPage() {
         <div style="font-size:28px; font-weight:bold; color:${routineRate === 0 ? '#8C3B32' : (routineRate >= 50 ? '#2F6B4F' : '#574E45')}; margin-bottom:4px;">
           ${routineRate}%
         </div>
-        <div style="font-size:var(--fs-13); color:#7A6F62; margin-bottom:8px;">${routineDone} / ${routineTotal} 체크</div>
-        <div style="font-size:var(--fs-12); color:#9C9184;">★모닝:-% 🌙나이트:-%</div>
+        <div style="font-size:var(--fs-13); color:#7A6F62; margin-bottom:8px;">${routineDone} / ${routineTotal} 체크 (지난 날 기준)</div>
+        <div style="font-size:var(--fs-12); color:#9C9184;">${routineTimeText(routineStats)}</div>
       </div>
       
       <!-- 할일 완료율 -->
@@ -8695,10 +8748,8 @@ async function loadYearlyPage() {
   const monthStats = Array.from({length:12}, (_,m) => {
     const ms = `${targetYear}-${String(m+1).padStart(2,'0')}`;
     const mTodos = todos.filter(t => t.log_date.startsWith(ms));
-    const mLogs = logs.filter(l => l.log_date.startsWith(ms));
     const rate = mTodos.length > 0 ? Math.round(mTodos.filter(t=>t.done).length/mTodos.length*100) : 0;
-    const rRate = mLogs.length > 0 ? Math.round(mLogs.filter(l=>l.done).length/mLogs.length*100) : 0;
-    return { month:m+1, rate, rRate, done:mTodos.filter(t=>t.done).length, total:mTodos.length };
+    return { month:m+1, rate, done:mTodos.filter(t=>t.done).length, total:mTodos.length };
   });
 
   const totalDone = todos.filter(t=>t.done).length;
@@ -8706,9 +8757,10 @@ async function loadYearlyPage() {
   const doneAll = totalDone;
   const totalAll = totalTasks;
   const overallRate = totalTasks > 0 ? Math.round(totalDone/totalTasks*100) : 0;
-  const routineDone = logs.filter(l=>l.done).length;
-  const routineTotal = logs.length;
-  const routineRate = routineTotal > 0 ? Math.round(routineDone/routineTotal*100) : 0;
+  const routineStats = await fetchRoutineStats(startStr, endStr);
+  const routineDone = routineStats.done;
+  const routineTotal = routineStats.total;
+  const routineRate = routineStats.rate;
   const bestMonth = monthStats.reduce((b,m) => m.rate > b.rate ? m : b, monthStats[0]);
 
   const cats = { work:[], job:[], growth:[], personal:[] };
@@ -8754,8 +8806,8 @@ async function loadYearlyPage() {
         <div style="font-size:28px; font-weight:bold; color:${routineRate === 0 ? '#8C3B32' : (routineRate >= 50 ? '#2F6B4F' : '#574E45')}; margin-bottom:4px;">
           ${routineRate}%
         </div>
-        <div style="font-size:var(--fs-13); color:#7A6F62; margin-bottom:8px;">${routineDone} / ${routineTotal} 체크</div>
-        <div style="font-size:var(--fs-12); color:#9C9184;">★모닝:-% 🌙나이트:-%</div>
+        <div style="font-size:var(--fs-13); color:#7A6F62; margin-bottom:8px;">${routineDone} / ${routineTotal} 체크 (지난 날 기준)</div>
+        <div style="font-size:var(--fs-12); color:#9C9184;">${routineTimeText(routineStats)}</div>
       </div>
       
       <!-- 할일 완료율 -->
@@ -10906,7 +10958,7 @@ function initTabbarPaging() {
     if (!isMobile()) return;
     const btns = Array.from(nav.querySelectorAll('.nav-btn'));
     const activeIdx = btns.findIndex(b => b.classList.contains('active'));
-    if (activeIdx >= 4) {
+    if (activeIdx >= 5) {
       scrollToPage(1, false);
     } else if (activeIdx >= 0) {
       scrollToPage(0, false);
